@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-105848-BD62-HannaA091190SomosPrimeIntegrality",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each integer $p\\ge 2$, consider the formal power series equation\n$$\nxA(x)^p = B_p\\bigl(xA(x^p)\\bigr), \\qquad B_p(t)=\\frac{t}{1-pt},\n$$\nwith $A(x)\\in\\mathbb Q[[x]]$ and $A(0)=1$. Prove that a normalized rational solution exists for every such $p$ and that every such solution satisfies\n$$\n\\bigl([x^n]A(x)\\in\\mathbb Z\\text{ for all }n\\ge 0\\bigr)\n\\quad\\Longleftrightarrow\\quad p\\text{ is prime}.\n$$\nThe OEIS comment conjectures the implication from integrality to primality. The registered target also asserts rational existence and the implication from primality to integrality.",
+          "title": "Hanna’s OEIS A091190 conjecture on integrality in the Somos family",
+          "value": "A single functional equation makes primality equivalent to coefficientwise integrality of its normalized rational generating series."
+        },
+        "zh": {
+          "statement": "对每个整数 $p\\ge 2$，考虑满足 $A(x)\\in\\mathbb Q[[x]]$ 和 $A(0)=1$ 的形式幂级数方程\n$$\nxA(x)^p = B_p\\bigl(xA(x^p)\\bigr), \\qquad B_p(t)=\\frac{t}{1-pt}.\n$$\n证明对每个这样的 $p$ 都存在归一化的有理系数解，并且每个这样的解都满足\n$$\n\\bigl(\\forall n\\ge 0,\\ [x^n]A(x)\\in\\mathbb Z\\bigr)\n\\quad\\Longleftrightarrow\\quad p\\text{ 是素数}.\n$$\nOEIS 的评注猜测整系数蕴含指数为素数。登记的 Lean 目标还断言有理系数解存在，并包含从素数推出整系数的方向。",
+          "title": "Hanna 在 OEIS A091190 提出的 Somos 族整系数猜想",
+          "value": "同一个生成函数方程把指数的素性与归一化有理系数解的逐项整系数性质联系为一个等价判据。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Paul D. Hanna"
+        ],
+        "locator": "A091190, COMMENTS, paragraph beginning “More generally, given A(x) satisfies”. OFFSET and EXAMPLE give the initial coefficient. FORMULA (1) gives the p = 3 case.",
+        "path": "README.md",
+        "prior_credit": "Paul D. Hanna’s OEIS entry records the only-if conjecture in the Somos family. TrureTuring’s fixed theorem proves rational existence and the full integrality criterion for every normalized rational solution.",
+        "revision": "116d91ad56d6105ab3c1f5efd1592b2098258993",
+        "sha256": "29df26e88ac2931ba13ba6087b9ec35060a3a76598d5807834f86ba36753fd86"
+      },
+      "state": "preparing",
+      "target_digest": "7e68c497be5e0bc24030dbb3fbd8abff4e636681415bc9a008505dcb6d0cce23"
+    }
+  }
 }

@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The lower endpoint p = 2 is included. Values p = 0 and p = 1 are excluded, as are negative integers in the manuscript wording.",
+      "clause": "exponent-domain",
+      "conclusion": "Both existence and the pointwise integrality criterion are required for every admitted exponent, with the same p throughout.",
+      "definitions": "The integers at least two identify with the naturals at least two. The power uses a natural exponent and the geometric series uses its rational cast.",
+      "dependencies": "Use the identifications of natural exponents and their rational casts in Target.lean. The original p = 3 instance and general equation are visible in A091190.",
+      "hypotheses": "The sole outer hypothesis is 2 ≤ p. In particular p.Prime is absent from the assumptions governing the rational existence branch.",
+      "nonvacuity": "The range contains the p = 3 source instance as well as prime and composite exponents. The separate existential clause supplies a solution for each.",
+      "quantifiers": "The outer universal binder ranges over every natural exponent satisfying 2 ≤ p, before either obligation in the conjunction.",
+      "scope_and_credit": "The general exponent belongs to the OEIS comment, while the explicit lower bound is the scope chosen by the TrureTuring archive and frozen manuscript.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Degree zero is present and its coefficient is fixed at one. In particular the zero series is excluded even though it satisfies the unnormalized functional equation.",
+      "clause": "normalized-rational-series",
+      "conclusion": "Every series to which the integrality assertion applies is normalized over ℚ. Individual coefficients are required to be integral only on the integrality side of the criterion.",
+      "definitions": "PowerSeries ℚ is the ring of formal power series over the rationals, and constantCoeff is evaluation at zero in that formal series sense.",
+      "dependencies": "The source uses OFFSET and EXAMPLE for the normalization. The frozen predicate implements it directly with Mathlib PowerSeries.constantCoeff.",
+      "hypotheses": "Satisfaction requires constantCoeff A = 1 together with the equation. Normalization applies equally to the existence witness and to every series in the criterion.",
+      "nonvacuity": "A091190 OFFSET starts at zero and EXAMPLE begins with constant one. The target separately asserts existence of such a normalized series for each p.",
+      "quantifiers": "The predicate describes any candidate A at a fixed p. The existential witness and the universally quantified A both have this same type.",
+      "scope_and_credit": "Hanna’s cubic example supplies the normalization convention, and the archive explicitly works over ℚ and keeps constant term one for all permitted p.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both sides have constant coefficient zero. At p = 3, canceling X gives FORMULA (1) of A091190, with denominator 1 − 3xA(x³).",
+      "clause": "functional-equation",
+      "conclusion": "The left side is X times the p-th power of A and the right side applies B_p to X times A(X^p), in the order used in the source.",
+      "definitions": "X denotes x. The inner substitution is A(X^p), whose product with X is the argument of the outer substitution into the geometric series.",
+      "dependencies": "Mathlib PowerSeries.subst places the substituted series in its first argument. A091190 COMMENTS gives the general identity and the later FORMULA (1) gives the cubic specialization.",
+      "hypotheses": "The formal input X^p has zero constant term when p ≥ 2. The factor X makes the argument X times A(X^p) have zero constant term.",
+      "nonvacuity": "The substitutions are defined in the covered exponent range. The separate rational existence clause supplies a normalized A satisfying the identity for every such p.",
+      "quantifiers": "The formal series identity holds for any A satisfying the predicate at fixed p, and the equality identifies all degrees at once.",
+      "scope_and_credit": "A091190 attributes the general functional-equation family with other B to Michael Somos. Hanna’s conjecture concerns the displayed geometric B_p family.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Degree zero is set to zero explicitly, with the other branch beginning at degree one where n−1 = 0 and the coefficient is one.",
+      "clause": "geometric-series",
+      "conclusion": "The mk expression is the unique series with the stated coefficients and specifies the same B_p as the fraction in the functional equation.",
+      "definitions": "The formal expansion of t/(1 − pt) is t times the geometric series in pt. Its coefficient in degree n ≥ 1 is the rational cast of p raised to n−1.",
+      "dependencies": "The identification uses the formal geometric series and Mathlib PowerSeries.mk. The denominator and the factor t are both present in A091190 COMMENTS.",
+      "hypotheses": "The denominator has constant term one and thus a formal inverse over ℚ. The zero argument condition permits the use of this series in the outer substitution.",
+      "nonvacuity": "The formal coefficient specification defines a series for every covered p independently of whether a candidate A has integral coefficients.",
+      "quantifiers": "The coefficient function fixes all natural degrees n of B_p for each fixed p, with distinct branches for degree zero and positive degrees.",
+      "scope_and_credit": "Hanna’s comment fixes the rational expression for B_p. The coefficientwise constructor is the archive and Lean representation of that same expression.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Existence is asserted at p = 2 as well as at composite p ≥ 4. Values below two fall outside the quantified implication.",
+      "clause": "rational-existence",
+      "conclusion": "The first member of the conjunction asserts a normalized rational solution at every admitted p, including composite exponents.",
+      "definitions": "The existential witness is typed as PowerSeries ℚ by hannaA091190IsGF, which includes normalization and the functional equation.",
+      "dependencies": "The existence clause is explicit in the frozen README and archive line 17. TrureTuring’s pinned result supplies it at lines 447–451.",
+      "hypotheses": "The outer bound 2 ≤ p applies. No primality, integrality, uniqueness or preexisting solution is assumed for the existential obligation.",
+      "nonvacuity": "This conjunct ensures that the second conjunct is a criterion for actual rational solutions, with a witness at each p.",
+      "quantifiers": "For each p satisfying the outer bound there is an existentially quantified series A. Its witness may depend on p.",
+      "scope_and_credit": "A091190 COMMENTS starts by assuming that a series satisfies the equation. Nonvacuous rational existence for the full range belongs to the archived strengthening.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Degree zero is included and its integral representative is one by normalization. The forward implication rules out integrality for any covered composite p.",
+      "clause": "necessity-of-primality",
+      "conclusion": "The forward direction of the biconditional proves p.Prime from coefficientwise integrality, exactly the logical direction of “only when p is prime.”",
+      "definitions": "The condition coeff n A = (m : ℚ) means membership in the embedded integers, with a witness m that can depend on n. The conclusion is Nat.Prime p.",
+      "dependencies": "A091190 COMMENTS supplies the only-when wording, and Target.lean encodes it as the forward implication of the displayed iff.",
+      "hypotheses": "Use the bound on p and the normalized generating equation. For this direction the additional premise is coefficientwise integrality of the given A.",
+      "nonvacuity": "The separate existential clause ensures availability of a normalized rational solution at every covered p, whether or not its coefficients are all integers.",
+      "quantifiers": "For each covered p and each normalized rational solution A, the premise of the forward implication requires an integer representative at every natural degree n.",
+      "scope_and_credit": "The conjectured implication is credited to Paul D. Hanna’s OEIS entry. The AUTHOR date dates the entry and the comment has no separately marked date.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The conclusion includes n = 0 and the least prime p = 2. There is no sufficiency premise for a composite p.",
+      "clause": "sufficiency-of-primality",
+      "conclusion": "Every normalized rational solution at a prime p is coefficientwise integral. The quantifier is over all such A, stronger than producing one integral example.",
+      "definitions": "The reverse implication is the right-to-left direction of the same iff. Its conclusion requires per-degree representatives in ℤ embedded into ℚ.",
+      "dependencies": "The reverse implication is explicit in the manuscript and frozen iff. The corresponding branch of the fixed result is at upstream lines 456–468.",
+      "hypotheses": "The series already satisfies the normalization and equation at p ≥ 2. For this direction the added premise is p.Prime.",
+      "nonvacuity": "At each prime p, the independent rational existence conjunct gives a solution to which the reverse implication applies.",
+      "quantifiers": "For every allowed p and every normalized rational solution A, primality supplies an integer representative for the coefficient at each natural degree.",
+      "scope_and_credit": "The converse is part of the TrureTuring archive’s strengthened target and fixed solution. Hanna’s OEIS comment is credited for the forward direction.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "265b5fdaa5d7494cddd2dea0bc6aaa00c29229f68e168c98084589f699a30be6",
+  "repository": "lean4human/L4H-20261210-105848-BD62-HannaA091190SomosPrimeIntegrality",
+  "reviewer_operation": "site-review-yAer4rIr-mGhFbsOFLHRWagItAlUFZoPDTCVE49frNY",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The complete A091190 COMMENTS paragraph was checked against OFFSET, EXAMPLE, FORMULA (1) and AUTHOR, then against the archived statement and frozen README and Target. “Only when” supplies the necessity direction. The rational domain, bound, explicit existence and converse are separately identified in the manuscript and archive. No uniqueness, other-B classification, or first-failure degree or coefficient occurs as an obligation in the frozen target.",
+  "source_digest": "29df26e88ac2931ba13ba6087b9ec35060a3a76598d5807834f86ba36753fd86",
+  "target_id": "proposition"
+}

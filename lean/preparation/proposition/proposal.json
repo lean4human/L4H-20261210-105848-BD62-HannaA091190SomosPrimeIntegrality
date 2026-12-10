@@ -1,0 +1,111 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each integer $p\\ge 2$",
+      "id": "exponent-domain",
+      "lean_fragment": "∀ p : ℕ, 2 ≤ p →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "with $A(x)\\in\\mathbb Q[[x]]$ and $A(0)=1$.",
+      "id": "normalized-rational-series",
+      "lean_fragment": "def hannaA091190IsGF (p : ℕ) (A : PowerSeries ℚ) : Prop :=\n  constantCoeff A = 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "xA(x)^p = B_p\\bigl(xA(x^p)\\bigr)",
+      "id": "functional-equation",
+      "lean_fragment": "X * A ^ p =\n      PowerSeries.subst\n        (X * PowerSeries.subst ((X : PowerSeries ℚ) ^ p) A)\n        (mk fun n => if n = 0 then 0 else (p : ℚ) ^ (n - 1))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The series $B_p$ has coefficient $0$ in degree $0$ and coefficient $p^{n-1}$ in degree $n\\ge 1$.",
+      "id": "geometric-series",
+      "lean_fragment": "mk fun n => if n = 0 then 0 else (p : ℚ) ^ (n - 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that a normalized rational solution exists for every such $p$",
+      "id": "rational-existence",
+      "lean_fragment": "(∃ A, hannaA091190IsGF p A)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The OEIS comment conjectures the implication from integrality to primality.",
+      "id": "necessity-of-primality",
+      "lean_fragment": "∀ A, hannaA091190IsGF p A →\n        ((∀ n, ∃ m : ℤ, coeff n A = (m : ℚ)) ↔ p.Prime)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The registered target also asserts rational existence and the implication from primality to integrality.",
+      "id": "sufficiency-of-primality",
+      "lean_fragment": "∀ A, hannaA091190IsGF p A →\n        ((∀ n, ∃ m : ℤ, coeff n A = (m : ℚ)) ↔ p.Prime)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-116d91ad56d6105ab3c1f5efd1592b2098258993",
+  "reading": {
+    "en": {
+      "contribution": "The target records rational existence for every exponent at least two and a pointwise equivalence between integrality and primality for every normalized rational solution.",
+      "credit": "Paul D. Hanna’s A091190 comment conjectures necessity of primality. Michael Somos is credited there for studying the wider functional-equation family. The TrureTuring archive and fixed theorem supply the strengthened formulation and its solution.",
+      "motivation": "The Somos generating equation links an arithmetic property of the exponent to integrality of every coefficient of a normalized series.",
+      "statement": "For each integer $p\\ge 2$, consider the formal power series equation\n$$\nxA(x)^p = B_p\\bigl(xA(x^p)\\bigr), \\qquad B_p(t)=\\frac{t}{1-pt},\n$$\nwith $A(x)\\in\\mathbb Q[[x]]$ and $A(0)=1$. Prove that a normalized rational solution exists for every such $p$ and that every such solution satisfies\n$$\n\\bigl([x^n]A(x)\\in\\mathbb Z\\text{ for all }n\\ge 0\\bigr)\n\\quad\\Longleftrightarrow\\quad p\\text{ is prime}.\n$$\nThe OEIS comment conjectures the implication from integrality to primality. The registered target also asserts rational existence and the implication from primality to integrality.",
+      "title": "Hanna’s OEIS A091190 conjecture on integrality in the Somos family"
+    },
+    "zh": {
+      "contribution": "目标断言每个不小于二的指数都有归一化有理系数解，并刻画每个这样的解何时具有整数系数。",
+      "credit": "Paul D. Hanna 的 OEIS A091190 评注猜测整系数蕴含素性，并将更一般的函数方程归于 Michael Somos 的研究。TrureTuring 档案登记了加强命题，固定声明给出完整解答。",
+      "motivation": "Somos 型生成函数方程把指数的素性与归一化解的逐项整数性联系起来。",
+      "statement": "对每个整数 $p\\ge 2$，考虑满足 $A(x)\\in\\mathbb Q[[x]]$ 和 $A(0)=1$ 的形式幂级数方程\n$$\nxA(x)^p = B_p\\bigl(xA(x^p)\\bigr), \\qquad B_p(t)=\\frac{t}{1-pt}.\n$$\n证明对每个这样的 $p$ 都存在归一化的有理系数解，并且每个这样的解都满足\n$$\n\\bigl(\\forall n\\ge 0,\\ [x^n]A(x)\\in\\mathbb Z\\bigr)\n\\quad\\Longleftrightarrow\\quad p\\text{ 是素数}.\n$$\nOEIS 的评注猜测整系数蕴含指数为素数。登记的 Lean 目标还断言有理系数解存在，并包含从素数推出整系数的方向。",
+      "title": "Hanna 在 OEIS A091190 提出的 Somos 族整系数猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-105848-BD62-HannaA091190SomosPrimeIntegrality",
+  "review_scope": {
+    "boundary_cases": "The exponent starts at p = 2 and the coefficient index at n = 0. A has constant one, B_p has constant zero and both substitution arguments have constant zero.",
+    "correspondence": {
+      "conclusion": "There exists at least one normalized rational solution for each p, and for every such solution coefficientwise integrality is equivalent to Nat.Prime p.",
+      "correspondence": "The two languages give the same quantified target. The manuscript and Lean preserve the normalization and equation, and present the original necessary direction with explicit existence and sufficiency additions.",
+      "definitions": "The frozen predicate uses constantCoeff for A(0), X for x, inner and outer subst in the displayed order, and mk for the coefficients of the geometric series.",
+      "hypotheses": "Take any natural p ≥ 2 and use normalized rational formal power series satisfying the equation. Primality is a premise only in the sufficiency direction.",
+      "reviewer": "site-review-yAer4rIr-mGhFbsOFLHRWagItAlUFZoPDTCVE49frNY",
+      "scope": "The review covers the geometric B_p family only, with Hanna credited for necessity and TrureTuring for the strengthened result. The other-B question and the first-failure degree and coefficient are outside the target.",
+      "source_statement": "A091190 COMMENTS, archived HTML line 200, gives the equation with B(x) = x/(1−px) and conjectures that A is an integer series only when p is prime. OFFSET and EXAMPLE support the normalization."
+    },
+    "dependencies": "The target imports Mathlib natural primality and power series substitution. The proof citation uses the fixed upstream IsGF, claim and result. Source review is tied to the frozen README and Target bytes.",
+    "domains": "The p and n binders range over naturals, series live in PowerSeries ℚ and coefficient witnesses range over ℤ before coercion to ℚ.",
+    "nonvacuity": "The rational existence conjunct supplies a witness for every allowed p before the universal implication is used to characterize existing solutions.",
+    "preparer": "site-publication-116d91ad56d6105ab3c1f5efd1592b2098258993",
+    "reviewer": "site-review-yAer4rIr-mGhFbsOFLHRWagItAlUFZoPDTCVE49frNY",
+    "source_sha256": "29df26e88ac2931ba13ba6087b9ec35060a3a76598d5807834f86ba36753fd86",
+    "target_digest": "7e68c497be5e0bc24030dbb3fbd8abff4e636681415bc9a008505dcb6d0cce23"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul D. Hanna"
+    ],
+    "locator": "A091190, COMMENTS, paragraph beginning “More generally, given A(x) satisfies”. OFFSET and EXAMPLE give the initial coefficient. FORMULA (1) gives the p = 3 case.",
+    "path": "README.md",
+    "prior_credit": "Paul D. Hanna’s OEIS entry records the only-if conjecture in the Somos family. TrureTuring’s fixed theorem proves rational existence and the full integrality criterion for every normalized rational solution.",
+    "revision": "116d91ad56d6105ab3c1f5efd1592b2098258993",
+    "sha256": "29df26e88ac2931ba13ba6087b9ec35060a3a76598d5807834f86ba36753fd86"
+  },
+  "source_digest": "29df26e88ac2931ba13ba6087b9ec35060a3a76598d5807834f86ba36753fd86",
+  "sources": {
+    "README.md": {
+      "sha256": "29df26e88ac2931ba13ba6087b9ec35060a3a76598d5807834f86ba36753fd86"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Data.Nat.Prime.Basic\nimport Mathlib.RingTheory.PowerSeries.Substitution\n\nopen PowerSeries\n\n/-- The normalized Somos generating equation in OEIS A091190. -/\ndef hannaA091190IsGF (p : ℕ) (A : PowerSeries ℚ) : Prop :=\n  constantCoeff A = 1 ∧\n    X * A ^ p =\n      PowerSeries.subst\n        (X * PowerSeries.subst ((X : PowerSeries ℚ) ^ p) A)\n        (mk fun n => if n = 0 then 0 else (p : ℚ) ^ (n - 1))\n\ndef wishpool_target_prop : Prop :=\n  ∀ p : ℕ, 2 ≤ p →\n    (∃ A, hannaA091190IsGF p A) ∧\n      ∀ A, hannaA091190IsGF p A →\n        ((∀ n, ∃ m : ℤ, coeff n A = (m : ℚ)) ↔ p.Prime)\n",
+    "state": "preparing",
+    "target_digest": "7e68c497be5e0bc24030dbb3fbd8abff4e636681415bc9a008505dcb6d0cce23"
+  },
+  "target_id": "proposition"
+}

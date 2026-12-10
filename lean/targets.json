@@ -24,6 +24,30 @@
           "value": "同一个生成函数方程把指数的素性与归一化有理系数解的逐项整系数性质联系为一个等价判据。"
         }
       },
+      "review": {
+        "boundary_cases": "The exponent starts at p = 2 and the coefficient index at n = 0. A has constant one, B_p has constant zero and both substitution arguments have constant zero.",
+        "correspondence": {
+          "conclusion": "There exists at least one normalized rational solution for each p, and for every such solution coefficientwise integrality is equivalent to Nat.Prime p.",
+          "correspondence": "The two languages give the same quantified target. The manuscript and Lean preserve the normalization and equation, and present the original necessary direction with explicit existence and sufficiency additions.",
+          "definitions": "The frozen predicate uses constantCoeff for A(0), X for x, inner and outer subst in the displayed order, and mk for the coefficients of the geometric series.",
+          "hypotheses": "Take any natural p ≥ 2 and use normalized rational formal power series satisfying the equation. Primality is a premise only in the sufficiency direction.",
+          "reviewer": "site-review-yAer4rIr-mGhFbsOFLHRWagItAlUFZoPDTCVE49frNY",
+          "scope": "The review covers the geometric B_p family only, with Hanna credited for necessity and TrureTuring for the strengthened result. The other-B question and the first-failure degree and coefficient are outside the target.",
+          "source_statement": "A091190 COMMENTS, archived HTML line 200, gives the equation with B(x) = x/(1−px) and conjectures that A is an integer series only when p is prime. OFFSET and EXAMPLE support the normalization."
+        },
+        "dependencies": "The target imports Mathlib natural primality and power series substitution. The proof citation uses the fixed upstream IsGF, claim and result. Source review is tied to the frozen README and Target bytes.",
+        "domains": "The p and n binders range over naturals, series live in PowerSeries ℚ and coefficient witnesses range over ℤ before coercion to ℚ.",
+        "evidence": {
+          "audit_sha256": "c464df6d83af716fca450251c5e0152b3e0de05f515a2c86a41facd5a8dc706f",
+          "owner_pull_request": 1,
+          "proposal_sha256": "265b5fdaa5d7494cddd2dea0bc6aaa00c29229f68e168c98084589f699a30be6"
+        },
+        "nonvacuity": "The rational existence conjunct supplies a witness for every allowed p before the universal implication is used to characterize existing solutions.",
+        "preparer": "site-publication-116d91ad56d6105ab3c1f5efd1592b2098258993",
+        "reviewer": "site-review-yAer4rIr-mGhFbsOFLHRWagItAlUFZoPDTCVE49frNY",
+        "source_sha256": "29df26e88ac2931ba13ba6087b9ec35060a3a76598d5807834f86ba36753fd86",
+        "target_digest": "7e68c497be5e0bc24030dbb3fbd8abff4e636681415bc9a008505dcb6d0cce23"
+      },
       "source": {
         "authors": [
           "Paul D. Hanna"
@@ -34,7 +58,7 @@
         "revision": "116d91ad56d6105ab3c1f5efd1592b2098258993",
         "sha256": "29df26e88ac2931ba13ba6087b9ec35060a3a76598d5807834f86ba36753fd86"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "7e68c497be5e0bc24030dbb3fbd8abff4e636681415bc9a008505dcb6d0cce23"
     }
   }
